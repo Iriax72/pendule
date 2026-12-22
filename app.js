@@ -31,24 +31,12 @@ setInterval(() => {
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'white';
-    ctx.fillRect(penduleCenter.x, penduleCenter.y, 5, 5);
-    ctx.fillRect(pendulePos.x, pendulePos.y, 5, 5);
+    ctx.arc(penduleCenter.x, penduleCenter.y, 5, 0, 2*Math.PI);
+    ctx.arc(pendulePos.x, pendulePos.y, 15, 0, 2*Math.PI);
     drawLine(pendulePos, penduleCenter);
 }, updateInterval);
 
-/*
-function tangeante(angle) {
-    // trajectoire
-    // y = -racine(penduleLength^2 - x^2)
-    // y' = x/(racine(penduleLength^2 - x^2))
-    const x = penduleLength * Math.cos(angle);
-    const derivee = x / Math.sqrt(penduleLength**2 - x**2);
-    return new Vector2D(1, derivee);
-    // Prendre en compte les cas de tengeante verticale ! (Todo)
-}
-*/
-
-function drawLine(v1, v2, width=5, color='white') {
+function drawLine(v1, v2, width=2, color='white') {
     ctx.beginPath();
     ctx.moveTo(v1.x, v1.y);
     ctx.lineTo(v2.x, v2.y);
