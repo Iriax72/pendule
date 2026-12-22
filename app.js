@@ -7,13 +7,13 @@ const ctx = canvas.getContext('2d');
 
 const updateInterval = 50; // [ms]
 
-const gravityAcceleration = new Vector2D(0, 9.81); // [m/s^2]
+const gravityAcceleration = 9.81; // [m/s^2]
 
 const penduleCenter = new Vector2D(canvas.width / 2, 60); // [px]
 const penduleLength = 130; // [px]
 
 let penduleAngle = -7/4 * Math.PI; // [rad]
-let penduleAngularSpeed = new Vector2D(0, 0);
+let penduleAngularSpeed = 0;
 
 setInterval(() => {
     const dt = updateInterval / 1000; // [s]
@@ -36,6 +36,7 @@ setInterval(() => {
     drawLine(pendulePos, penduleCenter);
 }, updateInterval);
 
+/*
 function tangeante(angle) {
     // trajectoire
     // y = -racine(penduleLength^2 - x^2)
@@ -45,6 +46,7 @@ function tangeante(angle) {
     return new Vector2D(1, derivee);
     // Prendre en compte les cas de tengeante verticale ! (Todo)
 }
+*/
 
 function drawLine(v1, v2, width=5, color='white') {
     ctx.beginPath();
