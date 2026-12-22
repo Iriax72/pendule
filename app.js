@@ -19,7 +19,7 @@ setInterval(() => {
     const dt = updateInterval / 1000; // [s]
     // const a = gravityAcceleration.composente(tangeante(penduleAngle));
     const a = - gravityAcceleration / penduleLength * Math.sin(penduleAngle);
-    penduleAngularSpeed += a.length * dt;
+    penduleAngularSpeed += a * dt;
     penduleAngle += penduleAngularSpeed * dt;
 
     const pendulePos = new Vector2D(
